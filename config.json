@@ -26,11 +26,11 @@
     "✃",
     "✁"
   ],
-  "avatar": "assets/avatar.png",
+  "avatar": "https://asset.verslaving.lol/assets/avatar.png",
   "discordUserId": "271116382475649037",
-  "backgroundVideo": "assets/GhettoAssWitch.mp4",
+  "backgroundVideo": "https://asset.verslaving.lol/assets/GhettoAssWitch.mp4",
   "music": {
-    "src": "assets/GhettoAssWitch.mp3",
+    "src": "https://asset.verslaving.lol/assets/GhettoAssWitch.mp3",
     "volume": 1
   },
   "mode": "Casual | Cobblestone",
