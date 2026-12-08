@@ -1,509 +1,749 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>my bio</title>
-  <meta name="description" content="Personal page and links">
-  <link rel="icon" href="assets/avatar.png">
-  <link rel="stylesheet" href="style.css?v=video-bg-1">
-</head>
-
-<body>
-  <button type="button" id="entry-screen" autofocus>
-    [ click to enter ]
-  </button>
-
-  <video
-    id="background-video"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto"
-  ></video>
-
-  <audio id="music" loop preload="auto"></audio>
-
-  <div class="viewer-counter" aria-live="polite">
-    <img src="assets/ui/eye.png" alt="">
-    <span>views: <span id="viewer-count">—</span></span>
-  </div>
-
-  <main class="sb-main" inert>
-    <div class="sb-header">
-      <img class="sb-header__mode" src="assets/ui/casual.png" alt="">
-      <span class="sb-header__title">Casual | Mirage</span>
-      <span class="sb-header__time" id="sb-time">--:--:--</span>
-    </div>
-
-    <div class="sb-subheader">
-      <img class="sb-subheader__logo" src="assets/ui/csgologo.png" alt="">
-      <span class="sb-subheader__name">CS:GO</span>
-
-      <div class="sb-subheader__icons">
-        <i class="sb-icon-mask sb-ic--player" aria-hidden="true"></i>
-
-        <button
-          type="button"
-          id="music-toggle"
-          class="music-toggle"
-          aria-label="Play music"
-          aria-pressed="false"
-          title="Play music"
-          disabled
-        >
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13-3v2a5 5 0 010 8v2a7 7 0 000-12z"/>
-            <path class="music-off" d="m17 10 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2"/>
-          </svg>
-        </button>
-
-        <i class="sb-icon-mask sb-ic--stats" aria-hidden="true"></i>
-      </div>
-    </div>
-
-    <div class="sb-labels">
-      <div class="sb-row__cell sb-row__cell--status"></div>
-      <div class="sb-row__cell sb-row__cell--ping"></div>
-      <div class="sb-row__cell sb-row__cell--avatar"></div>
-      <div class="sb-row__cell sb-row__cell--name"></div>
-      <div class="sb-row__cell sb-row__cell--money"><span>Money</span></div>
-      <div class="sb-row__cell sb-row__cell--kills"><span>K</span></div>
-      <div class="sb-row__cell sb-row__cell--assists"><span>A</span></div>
-      <div class="sb-row__cell sb-row__cell--deaths"><span>D</span></div>
-      <div class="sb-row__cell sb-row__cell--mvps"><span>MVP</span></div>
-      <div class="sb-row__cell sb-row__cell--score"><span>Score</span></div>
-    </div>
-
-    <section class="sb-section">
-      <div class="sb-section__info sb-section__info--ct">
-        <div class="sb-info__score">1</div>
-        <div class="sb-info__name">COUNTER-TERRORISTS</div>
-        <div class="sb-info__alive">Alive: 1/1</div>
-      </div>
-
-      <div class="sb-section__rows">
-        <button
-          type="button"
-          class="sb-row sb-row--localplayer"
-          id="open-links"
-          aria-haspopup="dialog"
-          aria-controls="links-dialog"
-          title="Open links"
-        >
-          <span class="sb-row__cell sb-row__cell--status sb-row__cell--dark"></span>
-          <span class="sb-row__cell sb-row__cell--ping sb-row__cell--dark">
-            <span>0</span>
-          </span>
-          <span class="sb-row__cell sb-row__cell--avatar sb-row__cell--dark">
-            <img src="assets/avatar.png" alt="">
-          </span>
-          <span class="sb-row__cell sb-row__cell--name sb-row__cell--dark">
-            <span class="sb-clantag" id="clantag">〄</span>
-            <span class="sb-pname">your name</span>
-            <span class="sb-weapons">
-              <i class="sb-weapon sb-weapon--ssg08"></i>
-              <i class="sb-weapon sb-weapon--revolver"></i>
-              <i class="sb-weapon sb-weapon--karambit"></i>
-            </span>
-          </span>
-          <span class="sb-row__cell sb-row__cell--money"><span>$1337</span></span>
-          <span class="sb-row__cell sb-row__cell--kills"><span>30</span></span>
-          <span class="sb-row__cell sb-row__cell--assists"><span>5</span></span>
-          <span class="sb-row__cell sb-row__cell--deaths"><span>1</span></span>
-          <span class="sb-row__cell sb-row__cell--mvps"><span>10</span></span>
-          <span class="sb-row__cell sb-row__cell--score"><span>58</span></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="sb-section">
-      <div class="sb-section__info sb-section__info--t">
-        <div class="sb-info__score">0</div>
-        <div class="sb-info__name">TERRORISTS</div>
-        <div class="sb-info__alive">Alive: 0/0</div>
-      </div>
-      <div class="sb-section__rows"></div>
-    </section>
-
-    <div class="sb-footer">
-      <span id="sb-hint">[MOUSE1] Open Links</span>
-    </div>
-  </main>
-
-  <div class="links-popup" hidden>
-    <div class="links-popup__backdrop" aria-hidden="true"></div>
-
-    <div
-      class="links-popup__panel"
-      id="links-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="links-title"
-      tabindex="-1"
-    >
-      <div class="links-popup__title">
-        <span id="links-title">your name</span>
-        <button type="button" class="links-popup__close" aria-label="Close">
-          &times;
-        </button>
-      </div>
-      <div class="links-popup__body"></div>
-    </div>
-  </div>
-
-  <script>
-    "use strict";
-
-    const $ = (selector, root = document) => root.querySelector(selector);
-
-    const setText = (selector, value) => {
-      const element = $(selector);
-      if (element && value !== undefined && value !== null) {
-        element.textContent = String(value);
-      }
-    };
-
-    const safeURL = value => {
-      if (typeof value !== "string" || !value.trim()) return null;
-
-      try {
-        const url = new URL(value, document.baseURI);
-        return ["http:", "https:", "file:"].includes(url.protocol)
-          ? url.href
-          : null;
-      } catch {
-        return null;
-      }
-    };
-
-    const loadConfig = async () => {
-      try {
-        const response = await fetch("config.json", { cache: "no-cache" });
-        if (!response.ok) throw new Error(`Config request failed: ${response.status}`);
-        return await response.json();
-      } catch (error) {
-        console.warn("Could not load config.json; using default content.", error);
-        return {};
-      }
-    };
-
-    function renderTitle(title) {
-      const characters = Array.from(`${title}\u2800\u2800\u2800\u2800`);
-      let offset = 0;
-
-      const update = () => {
-        document.title = characters
-          .slice(offset)
-          .concat(characters.slice(0, offset))
-          .join("");
-      };
-
-      update();
-      window.setInterval(() => {
-        offset = (offset + 1) % characters.length;
-        update();
-      }, 300);
-    }
-
-    function applyProfile(config) {
-      const title = String(config.title || config.name || "my bio").trim();
-      renderTitle(title);
-
-      setText(".sb-pname", config.name);
-      setText("#links-title", config.name);
-      setText("#clantag", config.clanTag);
-      setText(".sb-header__title", config.mode);
-      setText(".sb-subheader__name", config.game);
-
-      const stats = config.stats || {};
-      for (const key of ["ping", "money", "kills", "assists", "deaths", "mvps", "score"]) {
-        setText(`.sb-row .sb-row__cell--${key} span`, stats[key]);
-      }
-
-      const avatarURL = safeURL(config.avatar);
-      if (avatarURL) {
-        $(".sb-row__cell--avatar img").src = avatarURL;
-        $('link[rel="icon"]').href = avatarURL;
-      }
-    }
-
-    function setupBackground(config) {
-      const video = $("#background-video");
-      const videoURL = safeURL(config.backgroundVideo);
-
-      video.loop = true;
-      video.muted = true;
-      video.playsInline = true;
-
-      if (!videoURL) return;
-
-      video.src = videoURL;
-      video.play().catch(() => {
-        console.info("Background video autoplay was blocked.");
-      });
-    }
-
-    function setupMusic(config) {
-      const music = $("#music");
-      const button = $("#music-toggle");
-      const musicURL = safeURL(config.music?.src);
-
-      const updateButton = () => {
-        const playing = !music.paused;
-        const label = playing ? "Mute music" : "Play music";
-
-        button.setAttribute("aria-pressed", String(playing));
-        button.setAttribute("aria-label", label);
-        button.title = label;
-      };
-
-      const startMusic = async () => {
-        if (!musicURL) return;
-
-        try {
-          await music.play();
-        } catch {
-          button.title = "Could not play music. Check the path in config.json";
-        }
-      };
-
-      if (!musicURL) {
-        button.title = "Set music.src in config.json";
-        return startMusic;
-      }
-
-      music.src = musicURL;
-
-      const volume = Number(config.music?.volume);
-      music.volume = Number.isFinite(volume)
-        ? Math.min(1, Math.max(0, volume))
-        : 0.35;
-
-      button.disabled = false;
-      button.addEventListener("click", async () => {
-        if (music.paused) {
-          await startMusic();
-        } else {
-          music.pause();
-        }
-      });
-
-      music.addEventListener("play", updateButton);
-      music.addEventListener("pause", updateButton);
-      music.addEventListener("error", () => {
-        button.title = "Track unavailable. Check music.src in config.json";
-        button.setAttribute("aria-pressed", "false");
-      });
-
-      return startMusic;
-    }
-
-    function setupEntryScreen(startMusic) {
-      const entryScreen = $("#entry-screen");
-      const main = $("main");
-
-      entryScreen.addEventListener("click", () => {
-        if (document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        }
-
-        startMusic();
-        entryScreen.classList.add("entered");
-        entryScreen.disabled = true;
-        main.inert = false;
-        $("#open-links").focus({ preventScroll: true });
-      }, { once: true });
-    }
-
-    function setupLinks(config) {
-      const list = $(".links-popup__body");
-      const discordId = typeof config.discordUserId === "string"
-        ? config.discordUserId.trim()
-        : "";
-
-      const links = /^\d{17,20}$/.test(discordId)
-        ? [{
-            label: "discord",
-            text: "profile",
-            url: `https://discord.com/users/${encodeURIComponent(discordId)}`
-          }]
-        : [];
-
-      for (const item of links) {
-        const href = safeURL(item.url);
-        if (!href || !["http:", "https:"].includes(new URL(href).protocol)) {
-          continue;
-        }
-
-        const link = document.createElement("a");
-        link.className = "link-row";
-        link.href = href;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-
-        const icon = document.createElement("i");
-        icon.className = "sb-icon-mask sb-ic--link";
-        icon.setAttribute("aria-hidden", "true");
-
-        const label = document.createElement("span");
-        label.className = "link-row__label";
-        label.textContent = item.label || "link";
-
-        const description = document.createElement("span");
-        description.className = "link-row__url";
-        description.textContent = item.text || new URL(href).hostname;
-
-        link.append(icon, label, description);
-        list.append(link);
-      }
-    }
-
-    async function setupViewerCounter() {
-      // Replace these with your Supabase project's URL and anon/public key.
-      const SUPABASE_URL = "https://lmizdlglxyvprnnzugzj.supabase.co";
-      const SUPABASE_ANON_KEY = "sb_publishable_rG7oaErSkMdZ-wJaQHkkjg_WFCVvTuw";
-      const countElement = $("#viewer-count");
-
-      if (
-        !SUPABASE_URL.startsWith("https://") ||
-        !SUPABASE_ANON_KEY.startsWith("sb_publishable_")
-    ) {
-         console.warn("Viewer counter: check your Supabase URL and publishable key.");
-        return;
-    }
-
-      try {
-        const response = await fetch(
-          `${SUPABASE_URL}/rest/v1/rpc/increment_views`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: SUPABASE_ANON_KEY,
-              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-            },
-            body: "{}"
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error(`Supabase request failed: ${response.status}`);
-        }
-
-        const count = await response.json();
-        if (Number.isFinite(Number(count))) {
-          countElement.textContent = Number(count).toLocaleString("en-US");
-        }
-      } catch (error) {
-        console.warn("Could not update viewer counter.", error);
-      }
-    }
-
-    function setupClock(timezone) {
-      const options = {
-        hourCycle: "h23",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      };
-
-      let formatter;
-      try {
-        formatter = new Intl.DateTimeFormat("en-GB", {
-          ...options,
-          timeZone: timezone
-        });
-      } catch {
-        formatter = new Intl.DateTimeFormat("en-GB", options);
-      }
-
-      const update = () => setText("#sb-time", formatter.format(new Date()));
-      update();
-      window.setInterval(update, 1000);
-    }
-
-    function setupAnimatedTag(frames) {
-      if (
-        !Array.isArray(frames) ||
-        frames.length < 2 ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        return;
-      }
-
-      let index = 0;
-      setText("#clantag", frames[0]);
-
-      window.setInterval(() => {
-        index = (index + 1) % frames.length;
-        setText("#clantag", frames[index]);
-      }, 500);
-    }
-
-    function setupDialog() {
-      const popup = $(".links-popup");
-      const panel = $("#links-dialog");
-      const opener = $("#open-links");
-      const closeButton = $(".links-popup__close");
-
-      const hide = () => {
-        popup.hidden = true;
-        opener.focus();
-      };
-
-      opener.addEventListener("click", () => {
-        popup.hidden = false;
-        closeButton.focus();
-      });
-
-      closeButton.addEventListener("click", hide);
-      $(".links-popup__backdrop").addEventListener("click", hide);
-
-      document.addEventListener("keydown", event => {
-        if (popup.hidden) return;
-
-        if (event.key === "Escape") {
-          event.preventDefault();
-          hide();
-          return;
-        }
-
-        if (event.key !== "Tab") return;
-
-        const focusable = [...panel.querySelectorAll("button, a[href]")];
-        if (!focusable.length) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      });
-    }
-
-    async function init() {
-      const config = await loadConfig();
-
-      applyProfile(config);
-      setupBackground(config);
-      const startMusic = setupMusic(config);
-
-      setupEntryScreen(startMusic);
-      setupLinks(config);
-      setupClock(config.timezone);
-      setupViewerCounter();
-      setupAnimatedTag(config.tagFrames);
-      setupDialog();
-    }
-
-    init();
-  </script>
-</body>
-</html>
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("barlow-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
+    U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("barlow-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
+    U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("barlow-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
+    U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("barlow-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC,
+    U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font: "Barlow", "Stratum2", "Arial Unicode MS", Arial, sans-serif;
+  --panel: rgba(0, 0, 0, 0.6);
+  --cell-dark: rgba(255, 255, 255, 0.02);
+  --cell-light: rgba(255, 255, 255, 0.031);
+  --row-h: 24px;
+  --row-w: 830px;
+  --info-w: 90px;
+  --info-gap: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #cccccc;
+  background: #000000;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  filter: brightness(0.4) grayscale(0.35);
+}
+
+.sb-main {
+  position: relative;
+  z-index: 1;
+  width: 960px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: none;
+  flex-shrink: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sb-header {
+  display: flex;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sb-header__mode {
+  width: 22px;
+  height: 22px;
+  margin-right: 12px;
+  opacity: 0.9;
+}
+
+.sb-header__title {
+  font-size: 19px;
+  font-weight: 500;
+  color: #e8e8e8cc;
+}
+
+.sb-header__time {
+  margin-left: auto;
+  font-size: 19px;
+  font-weight: 500;
+  color: #d6d6d6cc;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-subheader {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.sb-subheader__logo {
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+}
+
+.sb-subheader__name {
+  font-size: 15px;
+  color: #cfcfcfcc;
+}
+
+.sb-subheader__icons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.sb-subheader__icons .sb-icon-mask {
+  width: 18px;
+  height: 18px;
+  color: #b9b9b9cc;
+  opacity: 0.85;
+}
+
+.music-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b9b9b9cc;
+  cursor: pointer;
+}
+
+.music-toggle:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.music-toggle:focus-visible {
+  outline: 2px solid #8daecb;
+  outline-offset: 4px;
+}
+
+.music-toggle[aria-pressed="true"] .music-off {
+  display: none;
+}
+
+.sb-labels {
+  display: flex;
+  width: var(--row-w);
+  margin: 2px 0 2px calc(var(--info-w) + var(--info-gap));
+}
+
+.sb-labels .sb-row__cell {
+  background-color: transparent;
+}
+
+.sb-labels .sb-row__cell span {
+  font-size: 13px;
+  color: #b4b4b4cc;
+}
+
+.sb-section {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sb-section__info {
+  width: var(--info-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.sb-section__rows {
+  width: var(--row-w);
+  margin-left: var(--info-gap);
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-info__score {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 600;
+  color: #ecececcc;
+}
+
+.sb-info__score::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.28;
+}
+
+.sb-section__info--ct .sb-info__score::before {
+  background-image: url("https://asset.verslaving.lol/assets/team/CT.png");
+}
+
+.sb-section__info--t .sb-info__score::before {
+  background-image: url("https://asset.verslaving.lol/assets/team/T.png");
+}
+
+.sb-info__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e0e0e0cc;
+  text-align: center;
+  letter-spacing: 0.3px;
+  margin-top: 2px;
+}
+
+.sb-info__alive {
+  font-size: 11px;
+  color: #9a9a9acc;
+  margin-top: 2px;
+}
+
+.sb-row {
+  width: var(--row-w);
+  display: flex;
+  margin: 1px 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+.sb-row__cell {
+  height: var(--row-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--cell-light);
+  overflow: hidden;
+}
+
+.sb-row__cell--dark {
+  background-color: var(--cell-dark);
+}
+
+.sb-row__cell--status {
+  width: var(--row-h);
+  padding: 2px;
+}
+
+.sb-row__cell--ping {
+  width: 37px;
+}
+
+.sb-row__cell--ping span {
+  color: #cfcfcfcc;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-row__cell--avatar {
+  width: var(--row-h);
+  padding: 2px;
+}
+
+.sb-row__cell--avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sb-row__cell--name {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  padding: 0 6px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.sb-row__cell--money {
+  width: 64px;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.sb-row__cell--kills,
+.sb-row__cell--assists,
+.sb-row__cell--deaths {
+  width: 35px;
+}
+
+.sb-row__cell--mvps {
+  width: 46px;
+}
+
+.sb-row__cell--score {
+  width: 50px;
+}
+
+.sb-row__cell span {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-row__cell--name span {
+  font-variant-numeric: normal;
+}
+
+.sb-row--localplayer {
+  background: linear-gradient(
+    90deg,
+    rgba(104, 154, 205, 0.62) 0%,
+    rgba(104, 154, 205, 0.06) 100%
+  );
+}
+
+.sb-row--localplayer .sb-row__cell {
+  background-color: transparent;
+}
+
+.sb-row--localplayer .sb-row__cell span {
+  color: #ffffffcc;
+}
+
+.sb-row--localplayer .sb-row__cell--ping span {
+  color: #eaeaeacc;
+}
+
+.sb-row:hover {
+  filter: brightness(1.18);
+}
+
+.sb-row:focus-visible {
+  outline: 2px solid #8daecb;
+  outline-offset: 3px;
+}
+
+.sb-clantag {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sb-pname {
+  margin-left: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-weapons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 10px;
+}
+
+.sb-weapon,
+.sb-icon-mask {
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.sb-weapon {
+  height: 15px;
+  width: auto;
+  background-color: #ffffffcc;
+  opacity: 0.85;
+}
+
+.sb-weapon--ssg08 {
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/weapon/ssg08.png");
+  mask-image: url("https://asset.verslaving.lol/assets/weapon/ssg08.png");
+  aspect-ratio: 99.75 / 32;
+}
+
+.sb-weapon--revolver {
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/weapon/revolver.png");
+  mask-image: url("https://asset.verslaving.lol/assets/weapon/revolver.png");
+  aspect-ratio: 52.5 / 32;
+}
+
+.sb-weapon--karambit {
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/weapon/karambit.png");
+  mask-image: url("https://asset.verslaving.lol/assets/weapon/karambit.png");
+  aspect-ratio: 66 / 32;
+}
+
+.sb-icon-mask {
+  display: block;
+}
+
+button.sb-icon-mask {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sb-ic--player {
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/ui/player.png");
+  mask-image: url("https://asset.verslaving.lol/assets/ui/player.png");
+}
+
+.sb-ic--stats {
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/ui/stats.png");
+  mask-image: url("https://asset.verslaving.lol/assets/ui/stats.png");
+}
+
+.sb-ic--link {
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/ui/link.png");
+  mask-image: url("https://asset.verslaving.lol/assets/ui/link.png");
+}
+
+.sb-footer {
+  width: 100%;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+#sb-hint {
+  font-size: 13px;
+  color: #ffffff33;
+}
+
+#entry-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.94);
+  color: #ccc;
+  font: 14px var(--font);
+  cursor: pointer;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#entry-screen.entered {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#entry-screen:focus-visible {
+  outline: 1px solid #7f9db0;
+  outline-offset: -6px;
+}
+
+.links-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.links-popup[hidden] {
+  display: none;
+}
+
+.links-popup:not([hidden]) {
+  display: flex;
+}
+
+.links-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: default;
+}
+
+.links-popup__panel {
+  position: relative;
+  z-index: 1;
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: rgba(44, 44, 44, 1);
+  border: 1px solid rgb(65, 65, 65);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.links-popup__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgb(151, 151, 151);
+  background: #00000040;
+}
+
+.links-popup__close {
+  color: rgb(151, 151, 151);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+}
+
+.links-popup__close:hover {
+  color: #ffffff;
+}
+
+.links-popup__close:focus-visible,
+.link-row:focus-visible {
+  outline: 2px solid #8daecb;
+  outline-offset: 3px;
+}
+
+.links-popup__body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.links-popup__body:empty::after {
+  content: "No links yet";
+  padding: 16px;
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.link-row:hover {
+  background: rgba(104, 154, 205, 0.4);
+  color: #ffffff;
+}
+
+.link-row .sb-icon-mask {
+  width: 16px;
+  height: 16px;
+  color: #8a8a8a;
+  flex: none;
+}
+
+.link-row:hover .sb-icon-mask {
+  color: #ffffff;
+}
+
+.link-row__label {
+  font-weight: 500;
+}
+
+.link-row__url {
+  margin-left: auto;
+  font-size: 12px;
+  color: #7a7a7a;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-row:hover .link-row__url {
+  color: #cfcfcf;
+}
+
+@media (max-width: 980px) {
+  :root {
+    --row-w: calc(100vw - 138px);
+  }
+
+  .sb-main {
+    width: calc(100vw - 24px);
+  }
+
+  .sb-row__cell--status,
+  .sb-row__cell--ping,
+  .sb-weapons {
+    display: none;
+  }
+
+  .sb-row__cell--money {
+    width: 58px;
+    flex-shrink: 0;
+  }
+
+  .sb-row__cell--kills,
+  .sb-row__cell--assists,
+  .sb-row__cell--deaths {
+    width: 30px;
+    flex-shrink: 0;
+  }
+
+  .sb-row__cell--score,
+  .sb-row__cell--mvps {
+    width: 40px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 580px) {
+  :root {
+    --info-w: 72px;
+    --info-gap: 8px;
+    --row-w: calc(100vw - 132px);
+    --row-h: 34px;
+  }
+
+  .sb-row__cell--money,
+  .sb-row__cell--assists,
+  .sb-row__cell--deaths,
+  .sb-row__cell--mvps {
+    display: none;
+  }
+
+  .sb-header__title,
+  .sb-header__time {
+    font-size: 16px;
+  }
+
+  .sb-info__name {
+    font-size: 11px;
+  }
+
+  .sb-row__cell--avatar {
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .sb-row__cell--name {
+    padding: 0 4px;
+  }
+
+  .sb-row__cell--kills {
+    width: 24px;
+  }
+
+  .sb-row__cell--score {
+    width: 34px;
+  }
+
+  .sb-clantag {
+    display: none;
+  }
+
+  .link-row {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .link-row__url {
+    max-width: 48%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+.viewer-counter {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #b9b9b9cc;
+  font: 13px var(--font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.viewer-counter img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.85;
+}
