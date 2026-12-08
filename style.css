@@ -245,11 +245,11 @@ body {
 }
 
 .sb-section__info--ct .sb-info__score::before {
-  background-image: url("assets/team/CT.png");
+  background-image: url("https://asset.verslaving.lol/assets/team/CT.png");
 }
 
 .sb-section__info--t .sb-info__score::before {
-  background-image: url("assets/team/T.png");
+  background-image: url("https://asset.verslaving.lol/assets/team/T.png");
 }
 
 .sb-info__name {
@@ -422,20 +422,20 @@ body {
 }
 
 .sb-weapon--ssg08 {
-  -webkit-mask-image: url("assets/weapon/ssg08.png");
-  mask-image: url("assets/weapon/ssg08.png");
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/weapon/ssg08.png");
+  mask-image: url("https://asset.verslaving.lol/assets/weapon/ssg08.png");
   aspect-ratio: 99.75 / 32;
 }
 
 .sb-weapon--revolver {
-  -webkit-mask-image: url("assets/weapon/revolver.png");
-  mask-image: url("assets/weapon/revolver.png");
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/weapon/revolver.png");
+  mask-image: url("https://asset.verslaving.lol/assets/weapon/revolver.png");
   aspect-ratio: 52.5 / 32;
 }
 
 .sb-weapon--karambit {
-  -webkit-mask-image: url("assets/weapon/karambit.png");
-  mask-image: url("assets/weapon/karambit.png");
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/weapon/karambit.png");
+  mask-image: url("https://asset.verslaving.lol/assets/weapon/karambit.png");
   aspect-ratio: 66 / 32;
 }
 
@@ -452,18 +452,18 @@ button.sb-icon-mask {
 }
 
 .sb-ic--player {
-  -webkit-mask-image: url("assets/ui/player.png");
-  mask-image: url("assets/ui/player.png");
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/ui/player.png");
+  mask-image: url("https://asset.verslaving.lol/assets/ui/player.png");
 }
 
 .sb-ic--stats {
-  -webkit-mask-image: url("assets/ui/stats.png");
-  mask-image: url("assets/ui/stats.png");
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/ui/stats.png");
+  mask-image: url("https://asset.verslaving.lol/assets/ui/stats.png");
 }
 
 .sb-ic--link {
-  -webkit-mask-image: url("assets/ui/link.png");
-  mask-image: url("assets/ui/link.png");
+  -webkit-mask-image: url("https://asset.verslaving.lol/assets/ui/link.png");
+  mask-image: url("https://asset.verslaving.lol/assets/ui/link.png");
 }
 
 .sb-footer {
@@ -726,8 +726,6 @@ button.sb-icon-mask {
   }
 }
 
-
-/* Website viewer counter */
 .viewer-counter {
   position: fixed;
   top: 20px;
