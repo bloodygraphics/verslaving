@@ -3,238 +3,507 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>#lulz</title>
-
-  <link rel="icon" type="image/png" href="https://asset.verslaving.lol/verslaving/troll-left.png">
-  <link rel="stylesheet" href="style.css">
+  <title>my bio</title>
+  <meta name="description" content="Personal page and links">
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="style.css?v=video-bg-1">
 </head>
 
 <body>
+  <button type="button" id="entry-screen" autofocus>
+    [ click to enter ]
+  </button>
 
   <video
-    id="bgVideo"
-    src="https://asset.verslaving.lol/verslaving/v1qtxx.mp4"
-    loop
+    id="background-video"
+    autoplay
     muted
-    playsinline>
-  </video>
+    loop
+    playsinline
+    preload="auto"
+  ></video>
 
-  <audio
-    id="bgAudio"
-    src="https://asset.verslaving.lol/verslaving/e99dbi.mp3"
-    loop>
-  </audio>
+  <audio id="music" loop preload="auto"></audio>
 
-  <div class="mac-window">
+  <div class="viewer-counter" aria-live="polite">
+    <img src="assets/ui/eye.png" alt="">
+    <span>views: <span id="viewer-count">—</span></span>
+  </div>
 
-    <div class="title-bar">
-
-      <div class="traffic-lights">
-        <div class="dot dot-red"></div>
-        <div class="dot dot-yellow"></div>
-        <div class="dot dot-green"></div>
-      </div>
-
-      <span class="window-title">
-        verslaving.lol
-      </span>
-
+  <main class="sb-main" inert>
+    <div class="sb-header">
+      <img class="sb-header__mode" src="assets/ui/casual.png" alt="">
+      <span class="sb-header__title">Casual | Mirage</span>
+      <span class="sb-header__time" id="sb-time">--:--:--</span>
     </div>
 
-    <div class="window-content">
+    <div class="sb-subheader">
+      <img class="sb-subheader__logo" src="assets/ui/csgologo.png" alt="">
+      <span class="sb-subheader__name">CS:GO</span>
 
-      <span id="typeTarget"></span>
+      <div class="sb-subheader__icons">
+        <i class="sb-icon-mask sb-ic--player" aria-hidden="true"></i>
 
-      <div id="textLines">
+        <button
+          type="button"
+          id="music-toggle"
+          class="music-toggle"
+          aria-label="Play music"
+          aria-pressed="false"
+          title="Play music"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13-3v2a5 5 0 010 8v2a7 7 0 000-12z"/>
+            <path class="music-off" d="m17 10 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
 
-        <div class="text-line text-line-with-images">
-
-          <img
-            class="inline-img"
-            src="https://asset.verslaving.lol/verslaving/troll-left.png"
-            alt="">
-
-          <span class="text-line">
-            1970
-          </span>
-
-          <img
-            class="inline-img"
-            src="https://asset.verslaving.lol/verslaving/troll-right.png"
-            alt="">
-
-        </div>
-
-        <div class="text-line">Society is beginning to rot</div>
-        <div class="text-line">Time to heal!</div>
-        <div class="text-line">Join us, let's cleanse the world of freaks.</div>
-        <div class="text-line">In the name of His Majesty Satan!</div>
-
-        <div class="text-line text-line-with-images">
-
-          <img
-            class="inline-img"
-            src="https://asset.verslaving.lol/verslaving/troll-left.png"
-            alt="">
-
-          <span class="text-line">
-            #Lulz #Rekt
-          </span>
-
-          <img
-            class="inline-img"
-            src="https://asset.verslaving.lol/verslaving/troll-right.png"
-            alt="">
-
-        </div>
-
+        <i class="sb-icon-mask sb-ic--stats" aria-hidden="true"></i>
       </div>
-
-      <div class="image-row" id="imageRow">
-
-        <a
-          href="https://discord.com/users/271116382475649037"
-          target="_blank">
-
-          <img
-            src="https://asset.verslaving.lol/verslaving/discord.png"
-            alt="discord">
-
-        </a>
-
-        <a
-          href="https://soundcloud.com/j6qc"
-          target="_blank">
-
-          <img
-            src="https://asset.verslaving.lol/verslaving/soundcloud.png"
-            alt="soundcloud">
-
-        </a>
-
-        <a
-          href="https://open.spotify.com/artist/571j4bNPyNAixE3HldpiAN?si=_TIYpBOnQkucxmv0jakg6Qm"
-          target="_blank">
-
-          <img
-            src="https://asset.verslaving.lol/verslaving/spotify.png"
-            alt="spotify">
-
-        </a>
-
-      </div>
-
     </div>
 
+    <div class="sb-labels">
+      <div class="sb-row__cell sb-row__cell--status"></div>
+      <div class="sb-row__cell sb-row__cell--ping"></div>
+      <div class="sb-row__cell sb-row__cell--avatar"></div>
+      <div class="sb-row__cell sb-row__cell--name"></div>
+      <div class="sb-row__cell sb-row__cell--money"><span>Money</span></div>
+      <div class="sb-row__cell sb-row__cell--kills"><span>K</span></div>
+      <div class="sb-row__cell sb-row__cell--assists"><span>A</span></div>
+      <div class="sb-row__cell sb-row__cell--deaths"><span>D</span></div>
+      <div class="sb-row__cell sb-row__cell--mvps"><span>MVP</span></div>
+      <div class="sb-row__cell sb-row__cell--score"><span>Score</span></div>
+    </div>
+
+    <section class="sb-section">
+      <div class="sb-section__info sb-section__info--ct">
+        <div class="sb-info__score">1</div>
+        <div class="sb-info__name">COUNTER-TERRORISTS</div>
+        <div class="sb-info__alive">Alive: 1/1</div>
+      </div>
+
+      <div class="sb-section__rows">
+        <button
+          type="button"
+          class="sb-row sb-row--localplayer"
+          id="open-links"
+          aria-haspopup="dialog"
+          aria-controls="links-dialog"
+          title="Open links"
+        >
+          <span class="sb-row__cell sb-row__cell--status sb-row__cell--dark"></span>
+          <span class="sb-row__cell sb-row__cell--ping sb-row__cell--dark">
+            <span>0</span>
+          </span>
+          <span class="sb-row__cell sb-row__cell--avatar sb-row__cell--dark">
+            <img src="assets/avatar.png" alt="">
+          </span>
+          <span class="sb-row__cell sb-row__cell--name sb-row__cell--dark">
+            <span class="sb-clantag" id="clantag">〄</span>
+            <span class="sb-pname">your name</span>
+            <span class="sb-weapons">
+              <i class="sb-weapon sb-weapon--ssg08"></i>
+              <i class="sb-weapon sb-weapon--revolver"></i>
+              <i class="sb-weapon sb-weapon--karambit"></i>
+            </span>
+          </span>
+          <span class="sb-row__cell sb-row__cell--money"><span>$1337</span></span>
+          <span class="sb-row__cell sb-row__cell--kills"><span>30</span></span>
+          <span class="sb-row__cell sb-row__cell--assists"><span>5</span></span>
+          <span class="sb-row__cell sb-row__cell--deaths"><span>1</span></span>
+          <span class="sb-row__cell sb-row__cell--mvps"><span>10</span></span>
+          <span class="sb-row__cell sb-row__cell--score"><span>58</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="sb-section">
+      <div class="sb-section__info sb-section__info--t">
+        <div class="sb-info__score">0</div>
+        <div class="sb-info__name">TERRORISTS</div>
+        <div class="sb-info__alive">Alive: 0/0</div>
+      </div>
+      <div class="sb-section__rows"></div>
+    </section>
+
+    <div class="sb-footer">
+      <span id="sb-hint">[MOUSE1] Open Links</span>
+    </div>
+  </main>
+
+  <div class="links-popup" hidden>
+    <div class="links-popup__backdrop" aria-hidden="true"></div>
+
+    <div
+      class="links-popup__panel"
+      id="links-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="links-title"
+      tabindex="-1"
+    >
+      <div class="links-popup__title">
+        <span id="links-title">your name</span>
+        <button type="button" class="links-popup__close" aria-label="Close">
+          &times;
+        </button>
+      </div>
+      <div class="links-popup__body"></div>
+    </div>
   </div>
 
   <script>
+    "use strict";
 
-    const introText = "click enter to continue";
+    const $ = (selector, root = document) => root.querySelector(selector);
 
-    const typeTarget = document.getElementById("typeTarget");
-    const linesBox = document.getElementById("textLines");
-    const socials = document.getElementById("imageRow");
+    const setText = (selector, value) => {
+      const element = $(selector);
+      if (element && value !== undefined && value !== null) {
+        element.textContent = String(value);
+      }
+    };
 
-    const bgVideo = document.getElementById("bgVideo");
-    const bgAudio = document.getElementById("bgAudio");
+    const safeURL = value => {
+      if (typeof value !== "string" || !value.trim()) return null;
 
-    let currentIndex = 0;
-    let introFinished = false;
-    let pageActivated = false;
+      try {
+        const url = new URL(value, document.baseURI);
+        return ["http:", "https:", "file:"].includes(url.protocol)
+          ? url.href
+          : null;
+      } catch {
+        return null;
+      }
+    };
 
-    function startTyping(){
+    const loadConfig = async () => {
+      try {
+        const response = await fetch("config.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error(`Config request failed: ${response.status}`);
+        return await response.json();
+      } catch (error) {
+        console.warn("Could not load config.json; using default content.", error);
+        return {};
+      }
+    };
 
-      const typing = setInterval(() => {
+    function renderTitle(title) {
+      const characters = Array.from(`${title}\u2800\u2800\u2800\u2800`);
+      let offset = 0;
 
-        typeTarget.textContent += introText[currentIndex];
+      const update = () => {
+        document.title = characters
+          .slice(offset)
+          .concat(characters.slice(0, offset))
+          .join("");
+      };
 
-        currentIndex++;
-
-        if(currentIndex >= introText.length){
-
-          clearInterval(typing);
-          introFinished = true;
-
-        }
-
-      },35);
-
+      update();
+      window.setInterval(() => {
+        offset = (offset + 1) % characters.length;
+        update();
+      }, 300);
     }
 
-    setTimeout(startTyping,600);
+    function applyProfile(config) {
+      const title = String(config.title || config.name || "my bio").trim();
+      renderTitle(title);
 
-    function activatePage(event){
+      setText(".sb-pname", config.name);
+      setText("#links-title", config.name);
+      setText("#clantag", config.clanTag);
+      setText(".sb-header__title", config.mode);
+      setText(".sb-subheader__name", config.game);
 
-      if(!introFinished) return;
-
-      if(pageActivated) return;
-
-      if(event.target.closest(".image-row")) return;
-
-      pageActivated = true;
-
-      const root = document.documentElement;
-
-      if(root.requestFullscreen){
-        root.requestFullscreen();
-      }
-      else if(root.webkitRequestFullscreen){
-        root.webkitRequestFullscreen();
+      const stats = config.stats || {};
+      for (const key of ["ping", "money", "kills", "assists", "deaths", "mvps", "score"]) {
+        setText(`.sb-row .sb-row__cell--${key} span`, stats[key]);
       }
 
-      typeTarget.style.opacity = "0";
-
-      setTimeout(() => {
-
-        typeTarget.style.display = "none";
-
-        linesBox.style.display = "flex";
-        socials.style.display = "flex";
-
-        setTimeout(() => {
-
-          linesBox.style.opacity = "1";
-          socials.style.opacity = "1";
-
-        },20);
-
-      },400);
-
-      bgVideo.muted = true;
-      bgVideo.play();
-
-      bgAudio.volume = 0;
-      bgAudio.play();
-
-      setTimeout(() => {
-        bgVideo.style.opacity = "1";
-      },50);
-
-      const fadeLength = 1500;
-      const totalSteps = 60;
-      const intervalSpeed = fadeLength / totalSteps;
-
-      let fadeStep = 0;
-
-      const fade = setInterval(() => {
-
-        fadeStep++;
-
-        bgAudio.volume = Math.min(fadeStep / totalSteps,1);
-
-        if(fadeStep >= totalSteps){
-          clearInterval(fade);
-        }
-
-      },intervalSpeed);
-
+      const avatarURL = safeURL(config.avatar);
+      if (avatarURL) {
+        $(".sb-row__cell--avatar img").src = avatarURL;
+        $('link[rel="icon"]').href = avatarURL;
+      }
     }
 
-    document.addEventListener("keydown",activatePage);
-    document.addEventListener("click",activatePage);
+    function setupBackground(config) {
+      const video = $("#background-video");
+      const videoURL = safeURL(config.backgroundVideo);
 
+      video.loop = true;
+      video.muted = true;
+      video.playsInline = true;
+
+      if (!videoURL) return;
+
+      video.src = videoURL;
+      video.play().catch(() => {
+        console.info("Background video autoplay was blocked.");
+      });
+    }
+
+    function setupMusic(config) {
+      const music = $("#music");
+      const button = $("#music-toggle");
+      const musicURL = safeURL(config.music?.src);
+
+      const updateButton = () => {
+        const playing = !music.paused;
+        const label = playing ? "Mute music" : "Play music";
+
+        button.setAttribute("aria-pressed", String(playing));
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      };
+
+      const startMusic = async () => {
+        if (!musicURL) return;
+
+        try {
+          await music.play();
+        } catch {
+          button.title = "Could not play music. Check the path in config.json";
+        }
+      };
+
+      if (!musicURL) {
+        button.title = "Set music.src in config.json";
+        return startMusic;
+      }
+
+      music.src = musicURL;
+
+      const volume = Number(config.music?.volume);
+      music.volume = Number.isFinite(volume)
+        ? Math.min(1, Math.max(0, volume))
+        : 0.35;
+
+      button.disabled = false;
+      button.addEventListener("click", async () => {
+        if (music.paused) {
+          await startMusic();
+        } else {
+          music.pause();
+        }
+      });
+
+      music.addEventListener("play", updateButton);
+      music.addEventListener("pause", updateButton);
+      music.addEventListener("error", () => {
+        button.title = "Track unavailable. Check music.src in config.json";
+        button.setAttribute("aria-pressed", "false");
+      });
+
+      return startMusic;
+    }
+
+    function setupEntryScreen(startMusic) {
+      const entryScreen = $("#entry-screen");
+      const main = $("main");
+
+      entryScreen.addEventListener("click", () => {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+
+        startMusic();
+        entryScreen.classList.add("entered");
+        entryScreen.disabled = true;
+        main.inert = false;
+        $("#open-links").focus({ preventScroll: true });
+      }, { once: true });
+    }
+
+    function setupLinks(config) {
+      const list = $(".links-popup__body");
+      const discordId = typeof config.discordUserId === "string"
+        ? config.discordUserId.trim()
+        : "";
+
+      const links = /^\d{17,20}$/.test(discordId)
+        ? [{
+            label: "discord",
+            text: "profile",
+            url: `https://discord.com/users/${encodeURIComponent(discordId)}`
+          }]
+        : [];
+
+      for (const item of links) {
+        const href = safeURL(item.url);
+        if (!href || !["http:", "https:"].includes(new URL(href).protocol)) {
+          continue;
+        }
+
+        const link = document.createElement("a");
+        link.className = "link-row";
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const icon = document.createElement("i");
+        icon.className = "sb-icon-mask sb-ic--link";
+        icon.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.className = "link-row__label";
+        label.textContent = item.label || "link";
+
+        const description = document.createElement("span");
+        description.className = "link-row__url";
+        description.textContent = item.text || new URL(href).hostname;
+
+        link.append(icon, label, description);
+        list.append(link);
+      }
+    }
+
+    async function setupViewerCounter() {
+      // Replace these with your Supabase project's URL and anon/public key.
+      const SUPABASE_URL = "https://lmizdlglxyvprnnzugzj.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_rG7oaErSkMdZ-wJaQHkkjg_WFCVvTuw";
+      const countElement = $("#viewer-count");
+
+      if (
+        !SUPABASE_URL.startsWith("https://") ||
+        SUPABASE_ANON_KEY === "sb_publishable_rG7oaErSkMdZ-wJaQHkkjg_WFCVvTuw"
+      ) {
+        console.warn("Viewer counter: add your Supabase URL and anon key.");
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `${SUPABASE_URL}/rest/v1/rpc/increment_views`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            },
+            body: "{}"
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Supabase request failed: ${response.status}`);
+        }
+
+        const count = await response.json();
+        if (Number.isFinite(Number(count))) {
+          countElement.textContent = Number(count).toLocaleString("en-US");
+        }
+      } catch (error) {
+        console.warn("Could not update viewer counter.", error);
+      }
+    }
+
+    function setupClock(timezone) {
+      const options = {
+        hourCycle: "h23",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      };
+
+      let formatter;
+      try {
+        formatter = new Intl.DateTimeFormat("en-GB", {
+          ...options,
+          timeZone: timezone
+        });
+      } catch {
+        formatter = new Intl.DateTimeFormat("en-GB", options);
+      }
+
+      const update = () => setText("#sb-time", formatter.format(new Date()));
+      update();
+      window.setInterval(update, 1000);
+    }
+
+    function setupAnimatedTag(frames) {
+      if (
+        !Array.isArray(frames) ||
+        frames.length < 2 ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+
+      let index = 0;
+      setText("#clantag", frames[0]);
+
+      window.setInterval(() => {
+        index = (index + 1) % frames.length;
+        setText("#clantag", frames[index]);
+      }, 500);
+    }
+
+    function setupDialog() {
+      const popup = $(".links-popup");
+      const panel = $("#links-dialog");
+      const opener = $("#open-links");
+      const closeButton = $(".links-popup__close");
+
+      const hide = () => {
+        popup.hidden = true;
+        opener.focus();
+      };
+
+      opener.addEventListener("click", () => {
+        popup.hidden = false;
+        closeButton.focus();
+      });
+
+      closeButton.addEventListener("click", hide);
+      $(".links-popup__backdrop").addEventListener("click", hide);
+
+      document.addEventListener("keydown", event => {
+        if (popup.hidden) return;
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          hide();
+          return;
+        }
+
+        if (event.key !== "Tab") return;
+
+        const focusable = [...panel.querySelectorAll("button, a[href]")];
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+    }
+
+    async function init() {
+      const config = await loadConfig();
+
+      applyProfile(config);
+      setupBackground(config);
+      const startMusic = setupMusic(config);
+
+      setupEntryScreen(startMusic);
+      setupLinks(config);
+      setupClock(config.timezone);
+      setupViewerCounter();
+      setupAnimatedTag(config.tagFrames);
+      setupDialog();
+    }
+
+    init();
   </script>
-
 </body>
 </html>
