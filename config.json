@@ -1,0 +1,48 @@
+{
+  "name": "gamma_hydroxybutyrate",
+  "title": " ⛧ 6 ⛧ 6 ⛧ 6 ⛧",
+  "clanTag": "⛧",
+  "tagFrames": [
+    "✃",
+    "✁",
+    "✃",
+    "✁ ⛧",
+    "✃⛧r",
+    "✁re",
+    "✃el",
+    "✁la",
+    "✃ap",
+    "✁ps",
+    "✃se",
+    "✁e.",
+    "✃.g",
+    "✁ga",
+    "✃an",
+    "✁ng",
+    "✃g⛧",
+    "✁⛧",
+    "✃",
+    "✁",
+    "✃",
+    "✁"
+  ],
+  "avatar": "assets/avatar.png",
+  "discordUserId": "271116382475649037",
+  "backgroundVideo": "assets/GhettoAssWitch.mp4",
+  "music": {
+    "src": "assets/GhettoAssWitch.mp3",
+    "volume": 1
+  },
+  "mode": "Casual | Cobblestone",
+  "game": "CS:GO",
+  "timezone": "Europe/Amsterdam",
+  "stats": {
+    "ping": 666,
+    "money": "$616",
+    "kills": 72,
+    "assists": 4,
+    "deaths": 13,
+    "mvps": 0,
+    "score": 211
+  }
+}
